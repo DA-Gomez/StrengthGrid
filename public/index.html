@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StrengthGrid</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><h1>StrengthGrid</h1></header>
+  <main>
+    <h2>Log a lift</h2>
+    <form id="form" novalidate>
+      <label>Lifter <input id="lifterName" maxlength="40" required></label>
+      <label>Exercise
+        <select id="exercise">
+          <option value="squat">Back squat</option>
+          <option value="bench-press">Bench press</option>
+          <option value="deadlift">Deadlift</option>
+          <option value="overhead-press">Overhead press</option>
+        </select>
+      </label>
+      <label>Weight (kg) <input id="weightKg" type="number" min="0.5" max="500" step="0.5" required></label>
+      <label>Reps <input id="reps" type="number" min="1" max="30" step="1" required></label>
+      <label>Date <input id="date" type="date"></label>
+      <button type="submit">Save lift</button>
+    </form>
+    <p id="msg" role="status" aria-live="polite"></p>
+
+    <h2>Recent lifts</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Lifter</th><th>Exercise</th><th>Set</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

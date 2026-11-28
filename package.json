@@ -1,0 +1,16 @@
+{
+  "name": "strengthgrid",
+  "version": "0.1.0",
+  "description": "StrengthGrid walking skeleton (ITEC 4020 Fall 2026)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.15",
+    "express": "^5.3.0",
+    "morgan": "^1.12.1"
+  }
+}
