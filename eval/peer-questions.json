@@ -1,0 +1,12 @@
+[
+{"id":"p-best-01","username":"yusuf_d23","displayName":"Yusuf D.","category":"best","question":"What's my highest estimated 1RM on back squat?"},
+{"id":"p-best-02","username":"nadia_o31","displayName":"Nadia O.","category":"best","question":"What's my best deadlift?"},
+{"id":"p-weakest-01","username":"elena_h97","displayName":"Elena H.","category":"weakest","question":"What's my weakest lift compared to the standards?"},
+{"id":"p-weakest-02","username":"nain_e91","displayName":"Nain E.","category":"weakest","question":"Which of my lifts is weakest relative to my bodyweight?"},
+{"id":"p-progress-01","username":"yusuf_l80","displayName":"Yusuf L.","category":"progress","question":"Is my bench press still progressing or has it stalled?"},
+{"id":"p-progress-02","username":"mei_o29","displayName":"Mei O.","category":"progress","question":"Has my bench press plateaued recently?"},
+{"id":"p-forecast-01","username":"hana_m82","displayName":"Hana M.","category":"forecast","question":"What bench press e1RM should I expect in 4 weeks?","asOf":"2026-11-01"},
+{"id":"p-forecast-02","username":"luca_i44","displayName":"Luca I.","category":"forecast","question":"Predict my deadlift e1RM four weeks from now.","asOf":"2026-11-01"},
+{"id":"p-advice-01","username":"chloe_g45","displayName":"Chloe G.","category":"advice","question":"Which lift should I focus on next, and why?"},
+{"id":"p-advice-02","username":"mateo_l97","displayName":"Mateo L.","category":"advice","question":"Give me one tip for my back squat based on my training."}
+]

@@ -1,0 +1,17 @@
+[
+{"id":"d-best-01","username":"ines_k76","displayName":"Ines K.","category":"best","question":"What is my weighted pull-up personal record?","expected":{"exercise":"pull-up","kg":93.9}},
+{"id":"d-best-02","username":"ines_w65","displayName":"Ines W.","category":"best","question":"How heavy is my top weighted dip so far?","expected":{"exercise":"dip","kg":114.9}},
+{"id":"d-best-03","username":"kofi_x40","displayName":"Kofi X.","category":"best","question":"What's my best deadlift?","expected":{"exercise":"deadlift","kg":215.8}},
+{"id":"d-weakest-01","username":"zoe_d10","displayName":"Zoe D.","category":"weakest","question":"What's my weakest lift compared to the standards?","expected":{"weakest":"squat"}},
+{"id":"d-weakest-02","username":"hana_m82","displayName":"Hana M.","category":"weakest","question":"Which of my lifts is weakest relative to my bodyweight?","expected":{"weakest":"overhead-press"}},
+{"id":"d-weakest-03","username":"akshay_s66","displayName":"Akshay S.","category":"weakest","question":"What's my weakest lift compared to the standards?","expected":{"weakest":"squat"}},
+{"id":"d-progress-01","username":"priya_b55","displayName":"Priya B.","category":"progress","question":"Am I still making gains on overhead press?","expected":{"exercise":"overhead-press","status":"stalled"}},
+{"id":"d-progress-02","username":"diego_d26","displayName":"Diego D.","category":"progress","question":"Has my back squat plateaued recently?","expected":{"exercise":"squat","status":"progressing"}},
+{"id":"d-progress-03","username":"chloe_g45","displayName":"Chloe G.","category":"progress","question":"Am I still making gains on bench press?","expected":{"exercise":"bench-press","status":"stalled"}},
+{"id":"d-forecast-01","username":"diego_r13","displayName":"Diego R.","category":"forecast","question":"Predict my bench press e1RM four weeks from now.","asOf":"2026-11-01","expected":{"exercise":"bench-press","actual":60.2}},
+{"id":"d-forecast-02","username":"nadia_a65","displayName":"Nadia A.","category":"forecast","question":"Where will my back squat be in 4 weeks?","asOf":"2026-11-01","expected":{"exercise":"squat","actual":102.1}},
+{"id":"d-forecast-03","username":"felix_e51","displayName":"Felix E.","category":"forecast","question":"Where will my bench press be in 4 weeks?","asOf":"2026-11-01","expected":{"exercise":"bench-press","actual":66}},
+{"id":"d-advice-01","username":"sara_s35","displayName":"Sara S.","category":"advice","question":"Which lift should I focus on next, and why?","expected":{"exercise":"bench-press"}},
+{"id":"d-advice-02","username":"nadia_o31","displayName":"Nadia O.","category":"advice","question":"What should I change to improve my bench press?","expected":{"exercise":"bench-press"}},
+{"id":"d-advice-03","username":"ines_w65","displayName":"Ines W.","category":"advice","question":"Which lift should I focus on next, and why?","expected":{"exercise":"pull-up"}}
+]
