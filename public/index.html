@@ -7,32 +7,139 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header><h1>StrengthGrid</h1></header>
-  <main>
-    <h2>Log a lift</h2>
-    <form id="form" novalidate>
-      <label>Lifter <input id="lifterName" maxlength="40" required></label>
-      <label>Exercise
-        <select id="exercise">
-          <option value="squat">Back squat</option>
-          <option value="bench-press">Bench press</option>
-          <option value="deadlift">Deadlift</option>
-          <option value="overhead-press">Overhead press</option>
-        </select>
-      </label>
-      <label>Weight (kg) <input id="weightKg" type="number" min="0.5" max="500" step="0.5" required></label>
-      <label>Reps <input id="reps" type="number" min="1" max="30" step="1" required></label>
-      <label>Date <input id="date" type="date"></label>
-      <button type="submit">Save lift</button>
-    </form>
-    <p id="msg" role="status" aria-live="polite"></p>
+  <header class="bar">
+    <div class="top">
+      <h1>StrengthGrid</h1>
+      <div id="account" class="account"></div>
+    </div>
+    <nav aria-label="Sections">
+      <button class="tab" data-tab="board" aria-current="page">Leaderboard</button>
+      <button class="tab" data-tab="challenges">Challenges</button>
+      <button class="tab" data-tab="training">My training</button>
+      <button class="tab" data-tab="coach">Coach</button>
+      <button class="tab" data-tab="evaluation">Evaluation</button>
+    </nav>
+  </header>
 
-    <h2>Recent lifts</h2>
-    <table>
-      <thead><tr><th>Date</th><th>Lifter</th><th>Exercise</th><th>Set</th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
+  <main>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+
+    <!-- Log in / register -->
+    <section id="login" class="panel" hidden>
+      <div class="two">
+        <form id="loginForm" novalidate>
+          <h2>Log in</h2>
+          <label>Username <input id="loginUser" autocomplete="username" required></label>
+          <label>Password <input id="loginPass" type="password" autocomplete="current-password" required></label>
+          <button type="submit">Log in</button>
+          <p class="hint">Sample accounts: any username on the leaderboard’s profiles, with the demo password from the README.</p>
+        </form>
+        <form id="registerForm" novalidate>
+          <h2>Create an account</h2>
+          <label>Username <input id="regUser" autocomplete="username" maxlength="20" required></label>
+          <label>Display name <input id="regName" maxlength="40" required></label>
+          <label>Bodyweight (kg) <input id="regBw" type="number" min="30" max="300" step="0.1" required></label>
+          <label>Password (8+ characters) <input id="regPass" type="password" autocomplete="new-password" required></label>
+          <button type="submit">Create account</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section id="board" class="panel">
+      <div id="boardPicker" class="plates" role="group" aria-label="Choose a leaderboard"></div>
+      <h2 id="boardTitle">Strength Score</h2>
+      <p id="boardHint" class="hint"></p>
+      <ol id="boardList" class="board"></ol>
+      <div id="publicProfile"></div>
+    </section>
+
+    <!-- Challenges -->
+    <section id="challenges" class="panel" hidden>
+      <h2>Challenges</h2>
+      <p class="hint">Each challenge is one lift and a date range. Standings use the best e1RM each participant logs inside the dates.</p>
+      <div id="challengeList" class="cards"></div>
+      <div id="challengeDetail"></div>
+      <form id="challengeForm" class="needs-login" novalidate hidden>
+        <h2>Start a challenge</h2>
+        <div class="row">
+          <label class="grow">Title <input id="chTitle" maxlength="60" required></label>
+          <label>Lift <select id="chLift"></select></label>
+          <label>Starts <input id="chStart" type="date" required></label>
+          <label>Ends <input id="chEnd" type="date" required></label>
+          <button type="submit">Create</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- My training -->
+    <section id="training" class="panel" hidden>
+      <div id="trainingLocked" class="hint">Log in to see your training.</div>
+      <div id="trainingBody" hidden>
+        <div id="mySummary"></div>
+        <form id="logForm" novalidate>
+          <h2 id="logTitle">Log a workout</h2>
+          <label class="narrow">Date <input id="logDate" type="date" required></label>
+          <div class="scroll">
+            <table class="sets">
+              <thead><tr><th>Exercise</th><th>Weight (kg)</th><th>Reps</th><th><span class="sr">Remove</span></th></tr></thead>
+              <tbody id="setRows"></tbody>
+            </table>
+          </div>
+          <p class="hint">For pull-ups and dips, enter the <em>added</em> weight (0 for bodyweight only).</p>
+          <div class="row">
+            <button type="button" id="addSet" class="quiet">Add a set</button>
+            <label class="grow">Notes <input id="logNotes" maxlength="500" placeholder="Optional"></label>
+          </div>
+          <div class="row">
+            <button type="submit" id="logSubmit">Save workout</button>
+            <button type="button" id="cancelEdit" class="quiet" hidden>Cancel editing</button>
+          </div>
+        </form>
+        <div id="prResult"></div>
+        <h2>Recent workouts</h2>
+        <div id="history"></div>
+      </div>
+    </section>
+
+    <!-- Coach -->
+    <section id="coach" class="panel" hidden>
+      <h2>Ask the coach</h2>
+      <p class="hint">Answers come from your own logged workouts. The server reads them from the database and sends them to the AI with your question.</p>
+      <div id="coachLocked" class="hint">Log in to ask about your training.</div>
+      <form id="coachForm" hidden novalidate>
+        <div id="examples" class="chips"></div>
+        <label>Your question <textarea id="question" rows="2" maxlength="300" required></textarea></label>
+        <button type="submit" id="askBtn">Ask</button>
+      </form>
+      <div id="answers" aria-live="polite"></div>
+    </section>
+
+    <!-- Evaluation -->
+    <section id="evaluation" class="panel" hidden>
+      <h2>How well does the AI answer?</h2>
+      <p class="hint" id="evalIntro">Every run asks the labelled test questions through the same route the app uses and scores the answers. Results are saved in the database.</p>
+      <div class="scroll"><table id="evalTable" class="evaltable"></table></div>
+      <div id="evalCharts" class="charts"></div>
+      <h2>Look inside a run</h2>
+      <label>Run <select id="evalRun"></select></label>
+      <div id="evalDetail"></div>
+      <h2>Peer test</h2>
+      <p class="hint">For the checkpoint: another group asks each question, writes down the answer, and checks it against the key we hold.</p>
+      <ol id="peerList" class="peer"></ol>
+    </section>
   </main>
+
+  <template id="setRow">
+    <tr>
+      <td><select class="ex" aria-label="Exercise"></select></td>
+      <td><input class="kg" type="number" min="0" max="500" step="0.5" aria-label="Weight in kg" required></td>
+      <td><input class="reps" type="number" min="1" max="30" step="1" aria-label="Reps" required></td>
+      <td><button type="button" class="remove quiet" aria-label="Remove this set">✕</button></td>
+    </tr>
+  </template>
+
   <script src="/app.js"></script>
+  <script src="/eval.js"></script>
 </body>
 </html>
