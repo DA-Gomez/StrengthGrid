@@ -1,5 +1,5 @@
-// db/client.js — the ONE place the database is opened.
-// PGlite = real PostgreSQL compiled to WebAssembly. Data is saved in PGLITE_DIR, so it survives restarts.
+// db/client.js - the ONE place the database is opened.
+// PGlite = real PostgreSQL compiled to WebAssembly (Lecture 8). Data is saved in PGLITE_DIR, so it survives restarts.
 const { PGlite } = require("@electric-sql/pglite");
 const fs = require("fs");
 const path = require("path");

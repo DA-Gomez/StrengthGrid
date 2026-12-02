@@ -1,7 +1,6 @@
 // routes/eval.routes.js - /api/eval: results for the Evaluation page (public to read; writing needs X-Eval-Token)
 const router = require("express").Router();
 const evals = require("../services/eval.service");
-const rateLimit = require("../lib/rateLimit");
 const { httpError, toId } = require("../lib/errors");
 
 function requireToken(req, res, next) {
@@ -20,9 +19,5 @@ router.patch("/runs/:id/metrics", requireToken, async (req, res) => {
   await evals.addMetrics(toId(req.params.id), req.body);
   res.status(204).end();
 });
-
-// peer evaluation: another group asks our fixed questions and checks the answers against a key we hold
-router.get("/peer", (req, res) => res.json(evals.peerList()));
-router.post("/peer/:id/ask", rateLimit({ limit: 15, name: "AI questions" }), async (req, res) => res.json(await evals.peerAsk(req.params.id)));
 
 module.exports = router;

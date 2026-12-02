@@ -61,15 +61,10 @@ node eval/import-judgments.mjs --run <id> --file eval/judging/run-<id>.csv [--ba
 
 This adds the judged hallucination rate and your agreement rate to that run.
 
-## Peer test (Dec 1)
-
-The other group opens **Evaluation → Peer test**, clicks **Ask** on each of the 10 questions and writes down the answers.
-Afterwards, give them `eval/peer_answer_key.json` to mark hits and misses. Compare their hit rate with your accuracy.
-
 ## Keep the test data stable
 
 The expected answers depend on the sample lifters' records. **Don't log or edit workouts while logged in as a sample lifter
-that appears in `testset.json`, `peer-questions.json` or `devset.json`.** Demo with an account you create yourself. If the
+that appears in `testset.json` or `devset.json`.** Demo with an account you create yourself. If the
 data gets changed, delete `pgdata/` and restart: the server reloads `data/fixtures.json`.
 
 ## Rebuilding (only if you change the data generator)

@@ -1,4 +1,4 @@
-// eval.js - the Evaluation page: a metrics table, charts, wrong answers, and the peer test. Uses api(), el(), $() from app.js.
+// eval.js - the Evaluation page: a metrics table, charts, and wrong answers. Uses api(), el(), $() from app.js.
 const COLS = [
   ["n", "Questions"], ["accuracy", "Accuracy"], ["accuracy_best", "Best"], ["accuracy_weakest", "Weakest"],
   ["accuracy_progress", "Progress"], ["accuracy_forecast", "Forecast"], ["forecastMaeKg", "Forecast MAE (kg)"],
@@ -78,21 +78,4 @@ async function loadRun(id) {
 }
 $("evalRun").addEventListener("change", () => loadRun($("evalRun").value));
 
-async function loadPeer() {
-  try {
-    const qs = await api("/eval/peer");
-    $("peerList").replaceChildren(...qs.map((q) => {
-      const out = el("div");
-      const btn = el("button", { type: "button", className: "quiet small", onclick: async () => {
-        btn.disabled = true;
-        try {
-          const r = await api(`/eval/peer/${q.id}/ask`, { method: "POST" });
-          out.replaceChildren(el("div", { className: "answer" }, el("p", {}, r.answer), el("p", { className: "meta" }, `${r.ai.model} · ${r.ai.latencyMs} ms`)));
-        } catch (err) { say(err.message, "bad"); } finally { btn.disabled = false; }
-      } }, "Ask");
-      return el("li", {}, el("strong", {}, `${q.id}`), ` · asked as ${q.displayName}: “${q.question}” `, btn, out);
-    }));
-  } catch (err) { say(err.message, "bad"); }
-}
-
-document.querySelector('.tab[data-tab="evaluation"]').addEventListener("click", () => { loadEval(); loadPeer(); });
+document.querySelector('.tab[data-tab="evaluation"]').addEventListener("click", () => loadEval());

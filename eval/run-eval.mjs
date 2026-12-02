@@ -9,6 +9,7 @@
 // --price-in / --price-out: US$ per million tokens for your model, from the provider's pricing page.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { basename } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { score, summarize } = require("./score.js");
@@ -20,7 +21,7 @@ for (let i = 2; i < process.argv.length; i++) {
   else if (a.startsWith("--")) args[a.slice(2)] = process.argv[++i];
 }
 const base = (args.base ?? "http://localhost:3000").replace(/\/$/, "");
-const file = args.file ?? new URL("./testset.json", import.meta.url).pathname;
+const file = args.file ?? fileURLToPath(new URL("./testset.json", import.meta.url));   // .pathname breaks on Windows
 const token = process.env.EVAL_TOKEN;
 if (!token) { console.error("Set EVAL_TOKEN in this terminal to the same value as the server's .env"); process.exit(1); }
 const prices = { priceIn: args["price-in"] === undefined ? undefined : Number(args["price-in"]), priceOut: args["price-out"] === undefined ? undefined : Number(args["price-out"]) };

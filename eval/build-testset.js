@@ -1,6 +1,5 @@
 // eval/build-testset.js - builds the labelled questions from OUR dataset (data/fixtures.json).
-// Run: node eval/build-testset.js  → eval/testset.json (50), eval/devset.json (15), eval/peer-questions.json (10),
-//                                    eval/peer_answer_key.json
+// Run: node eval/build-testset.js  → eval/testset.json (50), eval/devset.json (15)
 //
 // Every expected answer is computed from the same records the app serves, with the same formulas as the server:
 //   best      → the lifter's highest e1RM for that lift                    (correct if within 1 kg)
@@ -50,7 +49,7 @@ const T = {
 };
 const ask = (cat, slug) => pick(T[cat]).replace("{lift}", EX[slug][0].toLowerCase());
 
-// a lifter is used at most once per category across the test, dev and peer sets
+// a lifter is used at most once per category across the test and dev sets
 const used = new Set();
 const key = (cat, u) => `${cat}:${u.username}`;
 
@@ -89,11 +88,8 @@ function make(category, n, prefix) {
 const cats = Object.keys(T);
 const test = cats.flatMap((c) => make(c, 10, "t"));
 const dev = cats.flatMap((c) => make(c, 3, "d"));
-const peer = cats.flatMap((c) => make(c, 2, "p"));
 
 const lines = (arr) => "[\n" + arr.map((x) => JSON.stringify(x)).join(",\n") + "\n]\n";
 fs.writeFileSync(path.join(__dirname, "testset.json"), lines(test));
 fs.writeFileSync(path.join(__dirname, "devset.json"), lines(dev));
-fs.writeFileSync(path.join(__dirname, "peer-questions.json"), lines(peer.map(({ expected, ...q }) => q)));
-fs.writeFileSync(path.join(__dirname, "peer_answer_key.json"), lines(peer.map((q) => ({ id: q.id, displayName: q.displayName, question: q.question, expected: q.expected }))));
-console.log(`testset.json ${test.length} · devset.json ${dev.length} · peer-questions.json ${peer.length}  (forecast "today" = ${ASOF})`);
+console.log(`testset.json ${test.length} · devset.json ${dev.length}  (forecast "today" = ${ASOF})`);

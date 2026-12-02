@@ -31,7 +31,7 @@ and delete `pgdata/`.
 - **Leaderboards:** Strength Score or any lift; public profiles
 - **Challenges:** one lift + a date range; join, leave, standings from lifts logged inside the dates
 - **AI coach:** answers questions grounded in your own records (progress and plateaus, forecasts, weakest lift, bests, advice)
-- **Evaluation page:** accuracy, hallucination rate, latency and cost from the labelled test set; peer test
+- **Evaluation page:** accuracy, hallucination rate, latency and cost from the labelled test set
 
 ## How the AI feature works
 
@@ -61,7 +61,7 @@ db/client.js, schema.sql     connection, tables, constraints, the e1rm() SQL fun
 db/seed.js                   loads data/fixtures.json into an empty database
 lib/                         strength maths, passwords, sessions, rate limit, LLM client, hallucination check, mock rules
 data/                        the dataset and its generator
-eval/                        test set, dev set, peer questions, runner, scoring, judging (see eval/README.md)
+eval/                        test set, dev set, runner, scoring, judging (see eval/README.md)
 public/                      the browser app
 tests/api.test.js            Jest + supertest
 postman/                     Postman collection (31 requests, normal and invalid inputs)
@@ -84,9 +84,8 @@ deploy/strengthgrid.service  systemd unit for EC2
 | POST | `/api/challenges` `{title, exerciseId, startsOn, endsOn}` | ✓ | 201 | 400, 401 |
 | POST / DELETE | `/api/challenges/:id/join` | ✓ | 201 / 204 | 401, 404, 409 |
 | POST | `/api/ai/ask` `{question}` | ✓ | 200 | 400, 401, 422, 429, 502, 503, 504 |
-| GET | `/api/eval/runs`, `/api/eval/runs/:id`, `/api/eval/peer` | – | 200 | 404 |
+| GET | `/api/eval/runs`, `/api/eval/runs/:id` | – | 200 | 404 |
 | POST | `/api/eval/runs`, PATCH `/api/eval/runs/:id/metrics` | eval token | 201 / 204 | 400, 401 |
-| POST | `/api/eval/peer/:id/ask` | – | 200 | 404, 429 |
 
 ## Testing
 

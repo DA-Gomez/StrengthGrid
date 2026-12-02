@@ -90,7 +90,7 @@ textarea { resize: vertical; width: 100%; }
 .chart svg { width: 100%; height: auto; display: block; }
 .chart text { font: 12px var(--body); fill: var(--floor); }
 .chart .lbl { fill: var(--muted); }
-.wrong li, .peer li { margin-bottom: .6rem; }
+.wrong li { margin-bottom: .6rem; }
 @media (max-width: 560px) { .board li { grid-template-columns: 2.1rem 1fr auto; } }
 #coachForm button, .two form button { justify-self: start; }
 #logTitle { margin-top: 1.75rem; }

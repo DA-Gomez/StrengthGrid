@@ -1,13 +1,6 @@
-// services/eval.service.js - saving and reading evaluation runs; the peer-test questions
-const fs = require("fs");
-const path = require("path");
+// services/eval.service.js - saving and reading evaluation runs
 const evals = require("../repositories/evals.repo");
-const usersRepo = require("../repositories/users.repo");
-const ai = require("./ai.service");
 const { httpError } = require("../lib/errors");
-
-const PEER_FILE = path.join(__dirname, "..", "eval", "peer-questions.json");
-const peerQuestions = fs.existsSync(PEER_FILE) ? JSON.parse(fs.readFileSync(PEER_FILE, "utf8")) : [];
 
 module.exports = {
   list: () => evals.list(),
@@ -29,16 +22,5 @@ module.exports = {
   async addMetrics(id, body) {
     if (!body || typeof body !== "object" || Array.isArray(body)) throw httpError(400, "body must be an object of metrics");
     if (!(await evals.mergeMetrics(id, body))) throw httpError(404, "evaluation run not found");
-  },
-
-  // the 10 peer questions, without usernames' data or answers: the other group only sees who and what
-  peerList: () => peerQuestions.map((q) => ({ id: q.id, displayName: q.displayName, question: q.question })),
-
-  async peerAsk(id) {
-    const q = peerQuestions.find((x) => x.id === id);
-    if (!q) throw httpError(404, "no peer question with that id");
-    const user = await usersRepo.findByUsername(q.username);
-    if (!user) throw httpError(404, "the sample user for this question is missing; was the database seeded?");
-    return ai.ask(user.id, { question: q.question }, { asOf: q.asOf ?? null });
   },
 };
