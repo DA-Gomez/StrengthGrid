@@ -1,4 +1,4 @@
-# StrengthGrid - Week 3: AI coach and evaluation
+# StrengthGrid
 
 ITEC 4020 Fall 2026 · Group G01 · Akshay Khera, Diego Gomez Ruiz, Nainanjot Singh Randhawa
 
@@ -15,6 +15,18 @@ npm install
 cp .env.example .env        # AI_PROVIDER=mock works with no key; set openai + OPENAI_API_KEY for the real AI
 npm run dev                 # first start loads 60 sample lifters (~10 s) → http://localhost:3000
 npm test                    # Jest: 16 tests against an in-memory database, no API key needed
+```
+
+## Connect to EC2 instance
+
+push your local commits to Github first (server pulls from Github)
+
+```bash
+ssh -i ~/.ssh/strengthgrid-key.pem ec2-user@18.221.126.43 #ssh in
+
+Pull, install and restart (on the server):
+cd ~/strengthgrid && git pull && npm ci --omit=dev && sudo systemctl restart strengthgrid
+
 ```
 
 Sample accounts: any lifter's username (shown on their profile) with the password in `SEED_PASSWORD` (default
@@ -96,10 +108,9 @@ deploy/strengthgrid.service  systemd unit for EC2
 
 `OPENAI_API_KEY`, `EVAL_TOKEN` and `SEED_PASSWORD` live only in `.env` (git-ignored) and on EC2. Never commit them.
 
-## Changes from the proposal and pitch (explain these in the report)
+## Changes from the original idea
 
 - Front end in plain HTML/CSS/JS instead of React (the Week 1 form allowed either).
 - PostgreSQL runs embedded (PGlite) on the EC2 instance; Amazon RDS would need only a change in `db/client.js`.
 - Calisthenics: weighted pull-ups and dips are included; push-ups (reps only) are not.
-- The AI feature combines the pitch's question answering with the proposal's plateau detection, progress prediction and
-  training recommendations, as question types.
+- The AI feature is used for question answering, and plateau detection, progress prediction and training recommendations.
