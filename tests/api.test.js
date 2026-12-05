@@ -34,6 +34,7 @@ describe("training maths", () => {
     expect(unsupportedNumbers("About 105 kg in 4 weeks", { pr: 100 }, [105])).toEqual([]);
     expect(unsupportedNumbers("Reached 84 kg in the week of November 23", { w: 84 })).toEqual([]);   // run #1's false alarms
     expect(unsupportedNumbers("About 55.3 kg around Nov 29, 2026, up from 30 kg", { pr: 55.3 }, [55.3])).toEqual([30]);
+    expect(unsupportedNumbers("on November 23 you lifted 90 kg", { pr: 84 })).toEqual([90]);   // real numbers still caught
   });
   test("scoring rules", () => {
     expect(score({ category: "best", expected: { kg: 100 } }, { kg: 100.8 }).correct).toBe(true);

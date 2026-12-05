@@ -1,7 +1,7 @@
 {
   "name": "strengthgrid",
   "version": "0.3.0",
-  "description": "StrengthGrid walking skeleton (ITEC 4020 Fall 2026)",
+  "description": "StrengthGrid: social, competitive strength training with a grounded AI coach (ITEC 4020 Fall 2026)",
   "main": "server.js",
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
